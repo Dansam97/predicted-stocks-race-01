@@ -57,7 +57,7 @@ def api(method: str, path: str, body: dict | None = None) -> tuple[int, dict]:
         API + path,
         data=json.dumps(body).encode() if body is not None else None,
         method=method,
-        headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json",
+        headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
                  "Accept": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
